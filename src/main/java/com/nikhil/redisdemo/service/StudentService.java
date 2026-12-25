@@ -26,9 +26,18 @@ public class StudentService {
 
 	public String createStudent(Student student) {
 
-		Student newStudent=studentRepository.save(student);
+		Student newStudent = studentRepository.save(student);
 
-		return "Student "+newStudent.getName()+" created successfully";
+		return "Student " + newStudent.getName() + " created successfully";
+	}
+
+	@Cacheable(value = "students", key = "#id+'-'+#course")
+	public Student getStudentByIdAndCourse(Long id, String course) {
+
+		System.out.println("inside getStudentByIdAndCourse");
+
+		return studentRepository.findByIdAndCourse(id, course)
+				.orElseThrow(() -> new UserNotFoundException("No Student found"));
 	}
 
 }

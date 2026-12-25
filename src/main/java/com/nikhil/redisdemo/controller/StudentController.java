@@ -23,11 +23,16 @@ public class StudentController {
 	public Student getStudent(@PathVariable Long id) {
 		return studentService.getStudent(id);
 	}
-	
-	
+
 	@PostMapping("/student")
 	public String createUser(@RequestBody Student student) {
-		
+
 		return studentService.createStudent(student);
+	}
+
+	@GetMapping("/student/{id}/{course}")
+	public Student getStudentByIdAndCourse(@PathVariable Long id, @PathVariable String course) {
+
+		return studentService.getStudentByIdAndCourse(id, course);
 	}
 }

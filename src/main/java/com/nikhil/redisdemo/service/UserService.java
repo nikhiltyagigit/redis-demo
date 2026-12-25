@@ -129,7 +129,7 @@ public class UserService {
 				return user;
 
 			} catch (Exception e) {
-				// TODO: handle exception
+				throw e;
 			} finally {
 				distributedLockService.releaseLock(lockKey, lockValue);
 			}

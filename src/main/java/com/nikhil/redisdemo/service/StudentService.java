@@ -31,7 +31,7 @@ public class StudentService {
 		return "Student " + newStudent.getName() + " created successfully";
 	}
 
-	@Cacheable(value = "students", key = "#id+'-'+#course")
+	@Cacheable(value = "students", key = "#id+'-'+#course", sync = true, unless = "#result == null")
 	public Student getStudentByIdAndCourse(Long id, String course) {
 
 		System.out.println("inside getStudentByIdAndCourse");

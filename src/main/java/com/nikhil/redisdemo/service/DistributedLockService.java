@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ public class DistributedLockService {
 			end
 			""", Long.class);
 
-	public DistributedLockService(RedisTemplate<String, String> redisTemplate) {
+	public DistributedLockService(@Qualifier("redisTemplateV2") RedisTemplate<String, String> redisTemplate) {
 		super();
 		this.redisTemplate = redisTemplate;
 	}
